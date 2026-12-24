@@ -1,0 +1,12 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "Equity scenario valuation",
+  "summary": "Build bull, base and bear cases using the appropriate per-share earnings or enterprise-value bridge.",
+  "kind": "prompt",
+  "markets": [
+    "equities"
+  ],
+  "strategyType": "market_observation",
+  "decision": "hybrid",
+  "prompt": "skills/scenario-forecasting/SKILL.md"
+}
