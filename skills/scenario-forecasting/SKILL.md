@@ -10,7 +10,7 @@ description: |
 
 Use ranges, not a single magic target. Tie every price range to business and valuation assumptions.
 
-> **Data dependency:** This skill requires current price, EPS, and a valuation multiple from `valuation-analysis` or `stock-profile`. If used standalone, gather those inputs first.
+> **Data dependency:** This skill requires current price, a valuation multiple and the matching earnings inputs from `valuation-analysis` or `stock-profile`. If used standalone, gather those inputs first.
 
 ## Minimum Data Threshold
 
@@ -20,7 +20,15 @@ Do not produce bull/base/bear scenarios unless you have at least:
 - Current P/E or EV/EBITDA and a sense of historical range
 - One clearly identifiable growth driver or risk factor
 
-If data is below this threshold, state the gap explicitly and issue Low-confidence scenarios only. Do not generate numerically precise ranges when the inputs are too thin to support them.
+If a required input is missing, list the gap and give qualitative drivers and invalidation conditions only. Leave numerical targets and percentage returns unavailable.
+
+## Match the multiple to the forecast
+
+- **P/E** needs positive forecast EPS on a consistent per-share basis. Multiply that EPS by the scenario P/E. Check for splits and use the same share basis as the current price.
+- **EV/EBITDA** needs positive forecast EBITDA. Multiply it by the scenario EV/EBITDA to obtain enterprise value. Subtract net debt, preferred equity and non-controlling interests, add any separately valued non-operating assets not already counted and divide the common equity value by diluted shares. Keep all amounts in the same currency and scale.
+- If the bridge is incomplete, show enterprise value only. Never apply an enterprise multiple to EPS or assume a missing claim is zero.
+
+For example, EBITDA of Rs.100 crore at 8x implies Rs.800 crore of enterprise value. With Rs.200 crore of net debt, no other adjustments and 10 crore diluted shares, the implied common share price is Rs.60.
 
 ## Scenario Structure
 
@@ -56,7 +64,7 @@ Adjust the assumptions to match the actual stock. Never present the arithmetic a
 ## Calculation Steps
 
 1. Start with current price and current multiple.
-2. Estimate year-1 EPS using conservative growth (default: street consensus if available; otherwise use 1-year historical growth × 0.8 as a buffer).
+2. Estimate year-1 EPS or EBITDA for the chosen method using conservative growth (default: street consensus if available; otherwise use 1-year historical growth × 0.8 as a buffer).
 3. Choose bull/base/bear multiples based on the scenario definitions.
 4. Cross-check implied prices against technical resistance (bull) and support (bear) zones. Flag any significant disagreement.
 5. Convert ranges to percentage upside/downside from current price.
